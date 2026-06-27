@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>React Basics</title>
+    </head>
+    <body>
+        <div class="reactClass">
+
+        </div>
+        <script src="react.js"></script>
+        <script src="react-dom.js"></script>
+        <script src="babel.js"></script>
+        <script src="dayjs.js"></script>
+        <!-- <script src="https://unpkg.com/supersimpledev@8.6.4/babel.js"> </script> => this is external library -->
+        <script type="text/babel">
+            const myButton = <button>Good Job!</button>;
+            const myParagraph = <p>My name is Neha</p>;
+            const productCost = 10 + 16
+            const shippingCost = 5
+            const total = productCost + shippingCost
+            const day = dayjs().format('MMMM D');
+            var time= dayjs().format("HH:mm:ss");
+            const myDiv = (
+                <div>
+                    <p>Cotton Socks</p>
+                    <p>Price: $10</p> 
+                    <p>T-Shirts</p>
+                    <p>Price: $8</p>
+                    <p>Product Cost: ${productCost}</p>
+                    <p>Shipping Cost: ${shippingCost}</p>
+                    <p>Total Cost: ${total}</p>
+                    <button>Place your order</button>
+                    <p>Today is {day}</p>
+                    <p>Current time is {dayjs().format("HH:mm:ss")}</p>
+                </div>);
+            const container = document.querySelector('.reactClass');
+            console.log(dayjs().format('MMMM D'));
+            console.log('1 Pack of socks is $10 and 2 T-Shirts is $16. Total is: ',productCost);
+            const myRoot = ReactDOM.createRoot(container);
+            myRoot.render(myDiv);
+            setInterval(()=>{
+                const para = <p>Current time is {dayjs().format("HH:mm:ss")}</p>
+                myRoot.render(para);
+            },1000);
+            ;
+
+
+        </script>
+    </body>
+</html>

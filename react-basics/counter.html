@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Counter Button</title>
+    </head>
+    <body>
+        <div class="js-container">
+
+        </div>
+        <script src="react.js"></script>
+        <script src="react-dom.js"></script>
+        <script src="babel.js"></script>
+        <script type="text/babel">
+            function Counter({counter, setCounter}) {
+                
+                function increaseCounter() {
+                    setCounter(counter+1);
+                }
+
+                return(
+                    <button
+                            onClick={increaseCounter}
+                            >Clicked {counter} {counter === 1 ? 'time' : 'times'}
+                    </button>
+                );
+            }
+            function Reset({counter, setCounter}){
+                function reset() {
+                    setCounter(0);
+                }
+                return(
+                    <button onClick={reset}>Reset</button>
+                );
+            }
+            function App() {
+                const [counter, setCounter]=React.useState(0);
+
+                return (
+                    <>
+                        <Counter 
+                            counter={counter}
+                            setCounter={setCounter}
+                        />
+                        <Counter 
+                            counter={counter}
+                            setCounter={setCounter}
+                        />        
+                        <Reset 
+                            counter={counter}
+                            setCounter={setCounter}
+                        />
+                    </>
+                );
+            }
+            const myDiv = document.querySelector('.js-container');
+            ReactDOM.createRoot(myDiv).render(<App />);
+        </script>
+    </body>
+
+</html>

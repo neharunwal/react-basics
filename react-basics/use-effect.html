@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Current Time + Counter Using useEffect</title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 25px;
+                margin-top: 0px;
+                margin-bottom: 0px;
+            }
+            button {
+                background-color: rgb(25,135,84);
+                font-size: 20px;
+                padding: 15px 20px;
+                color: white;
+                margin-left: 10px;
+                border-width: 0px;
+                border-radius: 10px;
+
+            }
+            .main-container {
+                background-color: rgb(222,222,222);
+                display: flex;
+                height: 100vh;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="js-container"></div>
+        <script src="react.js"></script>
+        <script src="react-dom.js"></script>
+        <script src="babel.js"></script>
+        <script src="dayjs.js"></script>
+        <script type="text/babel">
+            function App () {
+                const [currentTime, setCurrentTime] = React.useState(dayjs().format("HH:mm:ss"));
+                const [counter, setCounter] = React.useState(0);
+                const [autoClickEnabled, setAutoClickEnabled] = React.useState(false);
+                
+                const autoClickRef = React.useRef(null);
+                const intervalRef = React.useRef(null);
+                
+                React.useEffect(() => {
+                    const clockId = setInterval(() => {
+                        setCurrentTime(dayjs().format("HH:mm:ss"));
+                    },1000);
+                    return() => clearInterval(clockId);
+                },[]);
+
+                React.useEffect(() => {
+                    if(autoClickEnabled === true){
+                        intervalRef.current = setInterval(() => {
+                            const autoButtonElem = autoClickRef.current;
+                            autoButtonElem.click();
+                        }, 1000);
+                    }
+                    else {
+                        clearInterval(intervalRef.current);
+                        intervalRef.current=null;
+                    }
+                    return () => {
+                        clearInterval(intervalRef.current);
+                        intervalRef.current=null;
+                    };
+                },[autoClickEnabled]);
+                function increaseCounter() {
+                    setCounter(prevCounter => prevCounter+1);
+                }
+                function resetCounter() {
+                    setCounter(0);
+                    setAutoClickEnabled(false);
+                    clearInterval(intervalRef.current);
+                    intervalRef.current=null;
+                }
+                function autoClick() {
+                    if (autoClickEnabled === true) {
+                        setAutoClickEnabled(false);
+                    }
+                    else {
+                        setAutoClickEnabled(true);
+                    }
+                }
+                return(
+                    <>
+                        <p>Current time is : {currentTime}</p>
+                        <div className="main-container">
+                            
+                            <button
+                                onClick={increaseCounter}
+                                ref={autoClickRef}
+                            >Clicked {counter} {counter === 1 ? 'time' : 'times'}</button>
+                            <button onClick={resetCounter}>Reset</button>
+                            <button
+                                onClick={autoClick}
+                            >{autoClickEnabled ? "Stop Auto Click" : "Auto Click"}</button>
+                        </div>
+                    </>
+                );
+            }
+            const myDiv = document.querySelector('.js-container');
+            ReactDOM.createRoot(myDiv).render(<App />);
+        </script>
+    </body>
+</html>
